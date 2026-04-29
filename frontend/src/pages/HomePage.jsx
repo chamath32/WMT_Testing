@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getBooks } from "../api/bookApi.js";
+import { getBooks, deleteBook } from "../api/api.js";
 import BookCard from "../components/BookCard.jsx";
 
 function HomePage() {
@@ -17,9 +17,14 @@ function HomePage() {
     }
   };
 
-  // TODO: Implement handleDelete logic here
-
-  useEffect(() => {
+  const handleDelete = async (id) => {
+    try {
+      await deleteBook(id);
+      setBooks(books.filter((book) => book._id !== id));
+    } catch (error) {
+      console.error("Failed to delete book", error);
+    }
+  };  useEffect(() => {
     fetchBooks();
   }, []);
 
@@ -37,8 +42,7 @@ function HomePage() {
       ) : (
         <div className="grid">
           {books.map((book) => (
-            <BookCard key={book._id} book={book} />
-            // TODO: pass onDelete prop to BookCard
+            <BookCard key={book._id} book={book} onDelete={handleDelete} />
           ))}
         </div>
       )}

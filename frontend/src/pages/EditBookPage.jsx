@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import BookForm from "../components/BookForm.jsx";
-import { getBookById, updateBook } from "../api/bookApi.js";
+import { getBookById, updateBook } from "../api/api.js";
 
 function EditBookPage() {
   const { id } = useParams();
