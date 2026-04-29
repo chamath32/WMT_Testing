@@ -8,7 +8,7 @@ function BookForm({ initialValues, onSubmit, submitText }) {
       imageUrl: "",
       description: "",
       genre: "Fiction",
-  );
+});
 
   const handleChange = (e) => {
     const { name, value } = e.target;
